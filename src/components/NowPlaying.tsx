@@ -7,6 +7,7 @@ type Spotify = {
   artist: string;
   album: string;
   album_art_url: string;
+  track_id: string;
   timestamps: { start: number; end: number };
 };
 
@@ -17,7 +18,7 @@ type State = {
 
 export function NowPlaying() {
   const [state, setState] = useState<State | null>(null);
-  const [now, setNow] = useState(Date.now());
+  const [now, setNow] = useState<number | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -39,6 +40,7 @@ export function NowPlaying() {
   }, []);
 
   useEffect(() => {
+    setNow(Date.now());
     const id = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(id);
   }, []);
@@ -63,7 +65,7 @@ export function NowPlaying() {
   const start = s.timestamps.start;
   const end = s.timestamps.end;
   const duration = Math.max(1, end - start);
-  const elapsed = Math.max(0, Math.min(duration, now - start));
+  const elapsed = now === null ? 0 : Math.max(0, Math.min(duration, now - start));
   const pct = (elapsed / duration) * 100;
 
   const fmt = (ms: number) => {

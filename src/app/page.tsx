@@ -1,5 +1,6 @@
 import { RobloxAvatar } from "@/components/RobloxAvatar";
 import { ConnectionGrid } from "@/components/ConnectionGrid";
+import { LiveStatus } from "@/components/LiveStatus";
 import { Chip } from "@/components/Chip";
 import { NERO, STATUS_CHIPS } from "@/lib/config";
 
@@ -26,6 +27,11 @@ export default function Home() {
       <p className="max-w-[52ch] text-sm leading-relaxed text-white/60">
         {NERO.bio}
       </p>
+
+      <section className="flex flex-col gap-2">
+        <span className="font-mono text-xs text-white/45">— live</span>
+        <LiveStatus />
+      </section>
 
       <section className="flex flex-col gap-2">
         <span className="font-mono text-xs text-white/45">— avatar</span>

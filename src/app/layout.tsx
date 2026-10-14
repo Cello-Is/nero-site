@@ -3,6 +3,8 @@ import { Geist, JetBrains_Mono, Instrument_Serif } from "next/font/google";
 import { SideRail } from "@/components/SideRail";
 import { AmbientAudio } from "@/components/AmbientAudio";
 import { EntryGate } from "@/components/EntryGate";
+import { BackgroundVideo } from "@/components/BackgroundVideo";
+import { PageTransition } from "@/components/PageTransition";
 import "./globals.css";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"], display: "swap" });
@@ -33,10 +35,13 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geist.variable} ${jetbrains.variable} ${instrument.variable}`}>
       <body className="scanlines">
+        <BackgroundVideo />
         <EntryGate />
         <SideRail />
         <AmbientAudio />
-        <div className="pl-12 sm:pl-14">{children}</div>
+        <div className="relative z-10 pl-12 sm:pl-14">
+          <PageTransition>{children}</PageTransition>
+        </div>
       </body>
     </html>
   );

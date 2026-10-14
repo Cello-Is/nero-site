@@ -27,28 +27,41 @@ export function RobloxAvatar() {
         if (disposed) return;
 
         const width = mount.clientWidth || 400;
-        const height = mount.clientHeight || 500;
+        const height = mount.clientHeight || 400;
 
         const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         renderer.setSize(width, height);
+        renderer.domElement.style.touchAction = "none";
+        renderer.domElement.style.display = "block";
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.05;
+        renderer.toneMappingExposure = 1.35;
         mount.appendChild(renderer.domElement);
 
         const scene = new THREE.Scene();
 
         const camera = new THREE.PerspectiveCamera(28, width / height, 0.01, 5000);
 
-        scene.add(new THREE.HemisphereLight(0xffffff, 0x2a2a2a, 1.15));
-        const key = new THREE.DirectionalLight(0xffffff, 1.8);
-        key.position.set(6, 12, 8);
+        scene.add(new THREE.HemisphereLight(0xffffff, 0x3a3a44, 1.6));
+
+        const key = new THREE.DirectionalLight(0xffffff, 2.6);
+        key.position.set(6, 14, 10);
         scene.add(key);
-        const rim = new THREE.DirectionalLight(0x7d9bff, 0.55);
-        rim.position.set(-8, 4, -10);
+
+        const fill = new THREE.DirectionalLight(0xffe6cc, 1.1);
+        fill.position.set(-8, 6, 6);
+        scene.add(fill);
+
+        const rim = new THREE.DirectionalLight(0x7d9bff, 1.4);
+        rim.position.set(-6, 6, -12);
         scene.add(rim);
-        scene.add(new THREE.AmbientLight(0xffffff, 0.22));
+
+        const back = new THREE.DirectionalLight(0xffffff, 0.9);
+        back.position.set(0, 4, -14);
+        scene.add(back);
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.55));
 
         const controls = new OrbitControls(camera, renderer.domElement);
         controls.enableDamping = true;
@@ -60,7 +73,23 @@ export function RobloxAvatar() {
         controls.maxDistance = 5000;
         controls.minPolarAngle = Math.PI * 0.12;
         controls.maxPolarAngle = Math.PI * 0.88;
+        controls.autoRotate = true;
+        controls.autoRotateSpeed = 2.4;
         controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_ROTATE };
+
+        let idleTimer: number | undefined;
+        const onStart = () => {
+          controls.autoRotate = false;
+          if (idleTimer) window.clearTimeout(idleTimer);
+        };
+        const onEnd = () => {
+          if (idleTimer) window.clearTimeout(idleTimer);
+          idleTimer = window.setTimeout(() => {
+            if (!disposed) controls.autoRotate = true;
+          }, 2500);
+        };
+        controls.addEventListener("start", onStart);
+        controls.addEventListener("end", onEnd);
 
         const mtlLoader = new MTLLoader();
         mtlLoader.setPath("/avatar/");
@@ -100,7 +129,7 @@ export function RobloxAvatar() {
         camera.far = distance * 100;
         camera.updateProjectionMatrix();
 
-        camera.position.set(distance * 0.35, distance * 0.12, distance);
+        camera.position.set(distance * 0.28, distance * 0.08, distance);
         camera.lookAt(0, 0, 0);
         controls.target.set(0, 0, 0);
         controls.update();
@@ -128,8 +157,11 @@ export function RobloxAvatar() {
         window.addEventListener("resize", onResize);
 
         cleanup = () => {
+          if (idleTimer) window.clearTimeout(idleTimer);
           cancelAnimationFrame(raf);
           window.removeEventListener("resize", onResize);
+          controls.removeEventListener("start", onStart);
+          controls.removeEventListener("end", onEnd);
           controls.dispose();
           scene.traverse((o: any) => {
             if (o.geometry) o.geometry.dispose();
@@ -159,11 +191,12 @@ export function RobloxAvatar() {
   }, []);
 
   return (
-    <div className="relative w-full aspect-square rounded-lg border border-white/[0.06] bg-gradient-to-b from-white/[0.015] to-transparent overflow-hidden">
+    <div className="relative w-full aspect-square">
       <div ref={mountRef} className="absolute inset-0 touch-none" />
+
       {status === "loading" && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 pointer-events-none">
-          <span className="font-mono text-[0.65rem] tracking-wide text-white/40">
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <span className="font-mono text-[0.65rem] tracking-wide text-white/55">
             loading avatar
             {progress > 0 ? ` ${Math.round(progress)}%` : "…"}
           </span>

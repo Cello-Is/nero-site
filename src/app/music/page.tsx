@@ -1,4 +1,5 @@
 import { PageLabel } from "@/components/PageLabel";
+import { NowPlaying } from "@/components/NowPlaying";
 
 export const metadata = { title: "music · nero" };
 
@@ -8,11 +9,12 @@ export default function Music() {
       <PageLabel
         label="what i play"
         title="music"
-        subtitle="what's on repeat. spotify integration coming."
+        subtitle="live from spotify. updates every 15 seconds."
       />
-      <div className="rounded-md border border-white/[0.06] bg-white/[0.015] p-6 text-center">
-        <span className="font-mono text-xs text-white/40">no tracks yet</span>
-      </div>
+      <section className="flex flex-col gap-2">
+        <span className="font-mono text-xs text-white/45">— now playing</span>
+        <NowPlaying />
+      </section>
     </main>
   );
 }

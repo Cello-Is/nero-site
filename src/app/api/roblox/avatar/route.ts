@@ -1,10 +1,9 @@
 import { NextResponse } from "next/server";
 import { NERO } from "@/lib/config";
 
-// Re-fetches the current 2D avatar PNG URL from Roblox's thumbnails API.
+// 302-redirects to the current 2D avatar PNG on Roblox's CDN.
 // Requires RBX_KEY env var (Open Cloud API key, scope thumbnails:read).
-// Caches for 1 hour so a busy page doesn't hammer the API.
-
+// Cached 1h so a busy page doesn't hammer the API.
 
 export async function GET() {
   const key = process.env.RBX_KEY;
@@ -29,7 +28,7 @@ export async function GET() {
         { status: 502 }
       );
     }
-    return NextResponse.json({ url: entry.imageUrl });
+    return NextResponse.redirect(entry.imageUrl, 302);
   } catch (e) {
     const msg = e instanceof Error ? e.message : "unknown error";
     return NextResponse.json({ error: msg }, { status: 500 });

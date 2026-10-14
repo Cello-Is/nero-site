@@ -4,8 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 type Status = "loading" | "ready" | "error";
 
-const FALLBACK_PNG =
-  "https://tr.rbxcdn.com/30DAY-Avatar-EF225D6454B8A0EDD83999F340941167-Png/720/720/Avatar/Png/noFilter";
+const FALLBACK_PNG = "/api/roblox/avatar";
 
 export function RobloxAvatar() {
   const mountRef = useRef<HTMLDivElement>(null);

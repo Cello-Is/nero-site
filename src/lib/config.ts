@@ -1,12 +1,12 @@
 export const NERO = {
   brand: "nero",
-  username: "@nerolog",
+  username: "@nerologs",
   role: "Developer",
   bio: "tapped in",
   roblox: "NeroToNoms",
   robloxUserId: "7421838929",
-  timezone: "Asia/Jakarta",
-  email: "hello@nerolog.dev",
+  timezone: "Asia/Makassar",
+  email: "marceljelz855@gmail.com",
 } as const;
 
 export type Status = {
@@ -17,7 +17,7 @@ export type Status = {
 
 export const STATUS_CHIPS: Status[] = [
   { label: "open to collabs", tone: "live" },
-  { label: "gmt+7", tone: "default" },
+  { label: "gmt+8", tone: "default" },
   { label: "nero", tone: "accent" },
 ];
 
@@ -29,13 +29,13 @@ export type Connection = {
 };
 
 export const CONNECTIONS: Connection[] = [
-  { label: "Discord",   handle: "nerolog",            href: "https://discord.com/users/000000000000000000", verified: true },
-  { label: "GitHub",    handle: "nerolog",            href: "https://github.com/nerolog",                   verified: true },
-  { label: "Telegram",  handle: "nerolog",            href: "https://t.me/nerolog" },
-  { label: "Spotify",   handle: "nerolog",            href: "https://open.spotify.com/user/nerolog" },
-  { label: "Riot",      handle: "NERO#0000",          href: "https://tracker.gg/valorant/profile/riot/NERO%230000" },
+  { label: "Discord",   handle: "nerologs",           href: "https://discord.com/users/1472428955960217620",  verified: true },
+  { label: "GitHub",    handle: "Cello-Is",           href: "https://github.com/Cello-Is",                    verified: true },
+  { label: "Instagram", handle: "celpr_",             href: "https://instagram.com/celpr_" },
+  { label: "Spotify",   handle: "nerologs",           href: "https://open.spotify.com/user/fhkqjhbf85lanhoe3n0w6mu2m" },
+  { label: "Riot",      handle: "Ner#gosh",           href: "https://tracker.gg/valorant/profile/riot/Ner%23gosh/overview" },
   { label: "Roblox",    handle: "NeroToNoms",         href: "https://www.roblox.com/users/7421838929/profile" },
-  { label: "Email",     handle: "hello@nerolog.dev",  href: "mailto:hello@nerolog.dev" },
+  { label: "Email",     handle: "marceljelz855@gmail.com", href: "mailto:marceljelz855@gmail.com" },
 ];
 
 export const SKILLS = {
@@ -53,11 +53,10 @@ export type Project = {
 
 export const FEATURED_PROJECT: Project = {
   name: "nero",
-  year: "2025",
-  description: "personal site. rebuild in progress.",
+  year: "2026",
+  description: "personal site. rebuilt from a phone, in termux.",
 };
 
 export const PAST_PROJECTS: Project[] = [
-  { name: "placeholder-1", year: "2024", description: "replace with your project." },
-  { name: "placeholder-2", year: "2023", description: "replace with your project." },
+  { name: "upcoming", year: "2026", description: "more on the way." },
 ];

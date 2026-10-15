@@ -26,7 +26,8 @@ export const viewport: Viewport = { themeColor: "#0e0e0e" };
 export const metadata: Metadata = {
   title: "nero",
   description: "tapped in",
-  openGraph: { title: "nero", description: "tapped in" },
+  openGraph: { title: "nero", description: "tapped in", url: "https://nerolog.dev", siteName: "nero", type: "website" },
+  twitter: { card: "summary_large_image", title: "nero", description: "tapped in" },
 };
 
 export default function RootLayout({

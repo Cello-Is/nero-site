@@ -1,5 +1,6 @@
 import { RobloxAvatar } from "@/components/RobloxAvatar";
 import { ConnectionGrid } from "@/components/ConnectionGrid";
+import { FandomCard } from "@/components/FandomCard";
 import { ProfileCard } from "@/components/ProfileCard";
 import { NERO } from "@/lib/config";
 
@@ -18,6 +19,7 @@ export default function Home() {
       </section>
 
       <ConnectionGrid />
+      <FandomCard />
     </main>
   );
 }

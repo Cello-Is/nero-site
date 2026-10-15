@@ -89,3 +89,69 @@ body {
   .bg-drift { animation: none !important; }
   .page-enter, .gate-in { animation: none !important; }
 }
+
+/* — entry gate — */
+@keyframes gateBloom {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50%      { opacity: 0.8;  transform: scale(1.06); }
+}
+.gate-bloom { animation: gateBloom 9s ease-in-out infinite; }
+
+@keyframes gateWordmark {
+  0%   { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+  60%  { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+.gate-wordmark { animation: gateWordmark 1200ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+@keyframes gateFadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.gate-fade { animation: gateFadeUp 900ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.gate-fade-1 { animation-delay: 400ms; }
+.gate-fade-2 { animation-delay: 700ms; }
+.gate-fade-3 { animation-delay: 950ms; }
+.gate-fade-4 { animation-delay: 1150ms; }
+
+@keyframes gateExit {
+  from { opacity: 1; transform: scale(1); filter: blur(0); }
+  to   { opacity: 0; transform: scale(1.03); filter: blur(10px); }
+}
+.gate-exit { animation: gateExit 720ms cubic-bezier(0.4, 0, 0.6, 1) forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gate-bloom, .gate-wordmark, .gate-fade, .gate-exit { animation: none !important; }
+}
+
+/* — gate v2 — */
+@keyframes gateBreath {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.012); }
+}
+.gate-breath { animation: gateBreath 7s ease-in-out infinite; }
+
+@keyframes gateGrainShift {
+  0%   { background-position: 0 0; }
+  25%  { background-position: -40px 20px; }
+  50%  { background-position: 20px -40px; }
+  75%  { background-position: -20px -20px; }
+  100% { background-position: 0 0; }
+}
+.gate-grain { animation: gateGrainShift 6s steps(6) infinite; }
+
+@keyframes gateBloomDrift1 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(3%, -2%, 0) scale(1.08); }
+}
+.gate-bloom-1 { animation: gateBloomDrift1 12s ease-in-out infinite; }
+
+@keyframes gateBloomDrift2 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(-4%, 3%, 0) scale(1.12); }
+}
+.gate-bloom-2 { animation: gateBloomDrift2 15s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gate-breath, .gate-grain, .gate-bloom-1, .gate-bloom-2 { animation: none !important; }
+}

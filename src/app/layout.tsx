@@ -5,6 +5,7 @@ import { AmbientAudio } from "@/components/AmbientAudio";
 import { EntryGate } from "@/components/EntryGate";
 import { BackgroundVideo } from "@/components/BackgroundVideo";
 import { PageTransition } from "@/components/PageTransition";
+import { CommandPalette } from "@/components/CommandPalette";
 import "./globals.css";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"], display: "swap" });
@@ -40,6 +41,7 @@ export default function RootLayout({
         <EntryGate />
         <SideRail />
         <AmbientAudio />
+        <CommandPalette />
         <div className="relative z-10 pl-12 sm:pl-14">
           <PageTransition>{children}</PageTransition>
         </div>

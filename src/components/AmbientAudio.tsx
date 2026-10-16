@@ -14,7 +14,19 @@ export function AmbientAudio() {
       setVisible(true);
     };
     window.addEventListener("nero:entered", onEntered);
-    return () => window.removeEventListener("nero:entered", onEntered);
+    const onToggle = () => {
+      try {
+        const el = getAmbient();
+        el.muted = !el.muted;
+        setMuted(el.muted);
+        setVisible(true);
+      } catch {}
+    };
+    window.addEventListener("nero:toggle-audio", onToggle);
+    return () => {
+      window.removeEventListener("nero:entered", onEntered);
+      window.removeEventListener("nero:toggle-audio", onToggle);
+    };
   }, []);
 
   const toggle = () => {

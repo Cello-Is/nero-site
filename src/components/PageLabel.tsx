@@ -10,7 +10,7 @@ type Props = {
 export function PageLabel({ label, title, subtitle, className }: Props) {
   return (
     <div className={clsx("flex flex-col gap-1", className)}>
-      <span className="font-mono text-xs font-light tracking-tight text-white/45">
+      <span className="font-mono text-xs font-light tracking-tight text-white/55">
         — {label}
       </span>
       <h1 className="text-2xl font-bold tracking-tight lowercase">{title}</h1>

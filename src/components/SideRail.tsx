@@ -39,6 +39,7 @@ export function SideRail() {
             key={item.href}
             href={item.href}
             aria-label={item.label}
+            aria-current={active ? "page" : undefined}
             className={
               "group relative flex size-9 items-center justify-center rounded-md transition-[color,background-color] duration-300 " +
               (active ? "text-white" : "text-white/45 hover:text-white/85")

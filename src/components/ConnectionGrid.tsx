@@ -20,7 +20,7 @@ function ArrowIcon() {
 export function ConnectionGrid() {
   return (
     <section className="flex flex-col gap-2">
-      <span className="font-mono text-xs text-white/45">— connections</span>
+      <span className="font-mono text-xs text-white/55">— connections</span>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {CONNECTIONS.map((c) => {
           const Icon = SERVICE_ICON(c.label);

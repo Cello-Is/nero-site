@@ -5,7 +5,7 @@ export const metadata = { title: "projects · nero" };
 
 export default function Projects() {
   return (
-    <main className="mx-auto flex min-h-[100dvh] w-full max-w-[680px] flex-col gap-10 px-5 py-12 sm:px-8 sm:py-16">
+    <main id="main" className="mx-auto flex min-h-[100dvh] w-full max-w-[680px] flex-col gap-10 px-5 py-12 sm:px-8 sm:py-16">
       <PageLabel
         label="my work"
         title="projects"
@@ -13,7 +13,7 @@ export default function Projects() {
       />
 
       <section className="flex flex-col gap-2">
-        <span className="font-mono text-xs text-white/45">— featured</span>
+        <span className="font-mono text-xs text-white/55">— featured</span>
         <div className="rounded-md border border-white/[0.06] bg-white/[0.015] p-4">
           <div className="flex items-baseline justify-between gap-3">
             <h2 className="text-base font-medium lowercase">{FEATURED_PROJECT.name}</h2>
@@ -28,7 +28,7 @@ export default function Projects() {
       </section>
 
       <section className="flex flex-col gap-2">
-        <span className="font-mono text-xs text-white/45">— past</span>
+        <span className="font-mono text-xs text-white/55">— past</span>
         <ul className="flex flex-col divide-y divide-white/[0.06] rounded-md border border-white/[0.06] bg-white/[0.015]">
           {PAST_PROJECTS.map((p) => (
             <li key={p.name} className="flex items-baseline justify-between gap-3 px-4 py-3">

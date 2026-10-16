@@ -40,7 +40,7 @@ export function BackgroundVideo() {
         muted
         playsInline
         preload="auto"
-        className="absolute inset-0 h-full w-full object-cover"
+        className="bg-video absolute inset-0 h-full w-full object-cover"
         style={{ filter: "blur(10px) saturate(0.9) brightness(0.85)", opacity: 0.85 }}
       >
         <source src="/bg.mp4" type="video/mp4" />

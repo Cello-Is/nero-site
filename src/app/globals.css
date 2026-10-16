@@ -155,3 +155,15 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .gate-breath, .gate-grain, .gate-bloom-1, .gate-bloom-2 { animation: none !important; }
 }
+
+/* — accessibility — */
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.55);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  video.bg-video { display: none !important; }
+}

@@ -37,6 +37,12 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geist.variable} ${jetbrains.variable} ${instrument.variable}`}>
       <body className="scanlines">
+      <a
+  href="#main"
+  className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[300] focus:rounded-md focus:border focus:border-white/20 focus:bg-bg focus:px-3 focus:py-2 focus:font-mono focus:text-xs focus:text-white"
+>
+  skip to content
+</a>
         <BackgroundVideo />
         <EntryGate />
         <SideRail />

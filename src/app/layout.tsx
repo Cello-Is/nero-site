@@ -6,6 +6,7 @@ import { EntryGate } from "@/components/EntryGate";
 import { BackgroundVideo } from "@/components/BackgroundVideo";
 import { PageTransition } from "@/components/PageTransition";
 import { CommandPalette } from "@/components/CommandPalette";
+import { ScrollProgress } from "@/components/ScrollProgress";
 import "./globals.css";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"], display: "swap" });
@@ -26,9 +27,9 @@ export const viewport: Viewport = { themeColor: "#0e0e0e" };
 
 export const metadata: Metadata = {
   title: "nero",
-  description: "tapped in",
-  openGraph: { title: "nero", description: "tapped in", url: "https://nerolog.dev", siteName: "nero", type: "website" },
-  twitter: { card: "summary_large_image", title: "nero", description: "tapped in" },
+  description: "locked in",
+  openGraph: { title: "nero", description: "locked in", url: "https://nerolog.dev", siteName: "nero", type: "website" },
+  twitter: { card: "summary_large_image", title: "nero", description: "locked in" },
 };
 
 export default function RootLayout({
@@ -47,6 +48,7 @@ export default function RootLayout({
         <EntryGate />
         <SideRail />
         <AmbientAudio />
+        <ScrollProgress />
         <CommandPalette />
         <div className="relative z-10 pl-12 sm:pl-14">
           <PageTransition>{children}</PageTransition>

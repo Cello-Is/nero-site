@@ -2,7 +2,7 @@ export const NERO = {
   brand: "nero",
   username: "@nerologs",
   role: "Developer",
-  bio: "tapped in",
+  bio: "locked in",
   roblox: "NeroToNoms",
   robloxUserId: "7421838929",
   timezone: "Asia/Makassar",

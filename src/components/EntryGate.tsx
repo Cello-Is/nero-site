@@ -138,7 +138,7 @@ export function EntryGate() {
       {/* center */}
       <div className="relative flex flex-col items-center px-6">
         <span className="gate-fade gate-fade-2 mb-8 font-mono text-[0.6rem] tracking-[0.4em] text-white/35">
-          TAPPED IN
+          LOCKED IN
         </span>
 
         <div

@@ -13,7 +13,7 @@ export function PageLabel({ label, title, subtitle, className }: Props) {
       <span className="font-mono text-xs font-light tracking-tight text-white/55">
         — {label}
       </span>
-      <h1 className="text-2xl font-bold tracking-tight lowercase">{title}</h1>
+      <h1 className="text-3xl font-semibold tracking-tight lowercase sm:text-4xl">{title}</h1>
       {subtitle && (
         <p className="mt-1 max-w-[52ch] text-sm leading-relaxed text-white/55">
           {subtitle}

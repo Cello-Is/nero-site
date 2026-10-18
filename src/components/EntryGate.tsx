@@ -160,7 +160,7 @@ export function EntryGate() {
         </div>
 
         <span className="gate-fade gate-fade-3 mt-10 max-w-[26ch] text-center font-mono text-[0.65rem] leading-relaxed tracking-wide text-white/40">
-          developer · gamer · doesn&apos;t sleep
+          roblox · discord · web
         </span>
 
         <div className="gate-fade gate-fade-4 mt-14 flex flex-col items-center gap-3">

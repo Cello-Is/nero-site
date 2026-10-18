@@ -202,7 +202,7 @@ export function ProfileCard() {
 
         <div className="mt-3 flex flex-col gap-1.5">
           <div className="flex items-center gap-1.5">
-            <h1 className="text-xl font-bold tracking-tight">
+            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
               {p?.discord_user.display_name ?? "nero"}
             </h1>
             <VerifiedBadge />

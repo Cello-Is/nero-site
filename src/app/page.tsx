@@ -23,7 +23,6 @@ export default function Home() {
 
       <Reveal delay={140}>
         <section className="flex flex-col gap-2">
-          <span className="font-mono text-xs text-white/55">— avatar</span>
           <RobloxAvatar />
         </section>
       </Reveal>

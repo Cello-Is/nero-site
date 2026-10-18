@@ -2,7 +2,7 @@ export const NERO = {
   brand: "nero",
   username: "@nerologs",
   role: "Developer",
-  bio: "locked in",
+  bio: "developer. i make roblox stuff, discord bots, and websites. currently on noisy.",
   roblox: "NeroToNoms",
   robloxUserId: "7421838929",
   timezone: "Asia/Makassar",
@@ -35,7 +35,6 @@ export const CONNECTIONS: Connection[] = [
   { label: "Spotify",   handle: "nerologs",           href: "https://open.spotify.com/user/fhkqjhbf85lanhoe3n0w6mu2m" },
   { label: "Riot",      handle: "Ner#gosh",           href: "https://tracker.gg/valorant/profile/riot/Ner%23gosh/overview" },
   { label: "Roblox",    handle: "NeroToNoms",         href: "https://www.roblox.com/users/7421838929/profile" },
-  { label: "Email",     handle: "marceljelz855@gmail.com", href: "mailto:marceljelz855@gmail.com" },
 ];
 
 export const SKILLS = {

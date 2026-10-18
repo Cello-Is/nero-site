@@ -52,11 +52,18 @@ export type Project = {
 };
 
 export const FEATURED_PROJECT: Project = {
-  name: "nero",
+  name: "noisy",
   year: "2026",
-  description: "personal site. rebuilt from a phone, in termux.",
+  description: "discord bot + dashboard. ai, music, games — a friendly bot from your neighborhood.",
+  href: "https://noisybot.vercel.app",
+  tags: ["typescript", "discord.js", "next.js", "drizzle", "groq"],
 };
 
 export const PAST_PROJECTS: Project[] = [
-  { name: "upcoming", year: "2026", description: "more on the way." },
+  {
+    name: "nero",
+    year: "2026",
+    description: "this site. rebuilt from a phone, in termux.",
+    href: "https://github.com/Cello-Is/nero-site",
+  },
 ];

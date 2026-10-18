@@ -49,6 +49,8 @@ export type Project = {
   year: string;
   description: string;
   href?: string;
+  image?: string;
+  tags?: string[];
 };
 
 export const FEATURED_PROJECT: Project = {

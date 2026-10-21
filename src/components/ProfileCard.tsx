@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { Chip } from "@/components/Chip";
-import { STATUS_CHIPS } from "@/lib/config";
+import { STATUS_CHIPS, NERO } from "@/lib/config";
 
 type Activity = {
   id: string;
@@ -90,7 +91,7 @@ function clientLabel(p: Presence): string | null {
 
 function VerifiedBadge() {
   return (
-    <svg viewBox="0 0 16 16" className="size-3.5 text-sky-400/85" fill="currentColor" aria-hidden>
+    <svg viewBox="0 0 16 16" className="size-[18px] text-sky-400 drop-shadow-[0_0_8px_rgba(56,189,248,0.4)] shrink-0" fill="currentColor" aria-hidden>
       <path d="M8 0.8l1.8 1.6 2.4-.2.6 2.4 2 1.4-.8 2.3.8 2.3-2 1.4-.6 2.4-2.4-.2L8 15.2l-1.8-1.6-2.4.2-.6-2.4-2-1.4.8-2.3-.8-2.3 2-1.4.6-2.4 2.4.2L8 .8z" />
       <path d="M4.8 8.4l2 2 4-4.5" stroke="#0e0e0e" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
@@ -98,7 +99,7 @@ function VerifiedBadge() {
 }
 
 function MonoDot() {
-  return <span className="mx-1 inline-block size-[3px] rounded-full bg-white/25 align-middle" />;
+  return <span className="mx-1.5 inline-block size-[3px] rounded-full bg-white/20 align-middle" />;
 }
 
 export function ProfileCard() {
@@ -146,151 +147,199 @@ export function ProfileCard() {
     return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
   };
 
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const el = e.currentTarget;
+    const rect = el.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    el.style.setProperty("--mouse-x", `${x}px`);
+    el.style.setProperty("--mouse-y", `${y}px`);
+  };
+
   return (
-    <div className="group overflow-hidden rounded-xl border border-white/[0.06] bg-white/[0.015] transition-colors duration-300 hover:border-white/[0.12]">
-      {/* banner */}
-      <div className="relative h-28 sm:h-36">
-        <div
-          className="absolute inset-0"
-          style={{
-            background: `
-              radial-gradient(circle at 78% 28%, hsla(${hue}, 55%, 55%, 0.38), transparent 55%),
-              radial-gradient(circle at 18% 72%, hsla(${(hue + 40) % 360}, 50%, 45%, 0.28), transparent 60%),
-              linear-gradient(140deg, hsl(${hue}, 22%, 14%), hsl(${(hue + 30) % 360}, 18%, 8%))
-            `,
-          }}
-        />
-        {/* subtle grain */}
-        <div
-          className="absolute inset-0 opacity-[0.06] mix-blend-overlay"
-          style={{
-            backgroundImage:
-              "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")",
-            backgroundSize: "120px 120px",
-          }}
-        />
-        {/* top hairline */}
-        <div className="absolute -top-px left-[8%] right-[8%] h-[1px] bg-gradient-to-r from-transparent via-white/15 to-transparent" />
-        {/* corner mark */}
-        <div className="absolute left-3 top-3 flex items-center gap-1.5">
-          <span className="font-serif text-base italic leading-none text-white/75">n</span>
-          <span className="font-mono text-[0.55rem] tracking-[0.25em] text-white/35">NERO</span>
-        </div>
-        {/* bottom vignette */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-white/[0.02] to-transparent" />
-      </div>
+    <div className="relative group perspective-1000">
+      {/* ambient glow behind card */}
+      <div 
+        className="absolute -inset-1 rounded-2xl opacity-30 blur-2xl transition-opacity duration-700 group-hover:opacity-50 pointer-events-none"
+        style={{
+          background: `linear-gradient(135deg, hsla(${hue}, 60%, 50%, 0.4), transparent 60%)`
+        }}
+      />
 
-      <div className="px-4 pb-4 sm:px-5 sm:pb-5">
-        {/* avatar + name row */}
-        <div className="relative -mt-12 flex items-end gap-3 sm:-mt-14">
-          <div className="relative shrink-0">
-            <span
-              className={`absolute inset-0 -m-0.5 rounded-full ${STATUS_RING[status]} animate-ping opacity-30`}
-              aria-hidden
-            />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={p ? avatarUrl(p.discord_user) : "https://cdn.discordapp.com/embed/avatars/0.png"}
-              alt="discord avatar"
-              className="relative size-20 rounded-full border-4 border-bg object-cover sm:size-24"
-            />
-            <span
-              className={`absolute bottom-1 right-1 size-3.5 rounded-full border-2 border-bg ${STATUS_COLOR[status]}`}
-            />
+      <div
+        onPointerMove={handlePointerMove}
+        className="relative overflow-hidden rounded-xl border border-white/[0.08] bg-[#0e0e0e] transition-colors duration-300"
+        style={{ ["--mouse-x" as any]: "50%", ["--mouse-y" as any]: "50%" }}
+      >
+        {/* banner */}
+        <div className="relative h-36 sm:h-48 overflow-hidden">
+          <div
+            className="absolute inset-0"
+            style={{
+              background: `
+                radial-gradient(circle at 78% 28%, hsla(${hue}, 55%, 55%, 0.38), transparent 55%),
+                radial-gradient(circle at 18% 72%, hsla(${(hue + 40) % 360}, 50%, 45%, 0.28), transparent 60%),
+                linear-gradient(140deg, hsl(${hue}, 22%, 14%), hsl(${(hue + 30) % 360}, 18%, 8%))
+              `,
+            }}
+          />
+          
+          <Image
+            src="/profile-bg.jpg"
+            alt="Profile background"
+            fill
+            priority
+            className="object-cover object-center scale-105 transition-transform duration-[10s] ease-out group-hover:scale-110"
+          />
+          
+          {/* interactive spotlight for desktop */}
+          <div 
+            className="absolute inset-0 hidden sm:block opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none mix-blend-overlay"
+            style={{
+              background: `radial-gradient(600px circle at var(--mouse-x) var(--mouse-y), rgba(255,255,255,0.15), transparent 40%)`
+            }}
+          />
+
+          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#0e0e0e] via-[#0e0e0e]/90 to-transparent" />
+
+          <div className="absolute left-4 top-4 flex items-center gap-1.5 opacity-80">
+            <span className="font-serif text-lg italic leading-none text-white/90 drop-shadow-md">n</span>
+            <span className="font-mono text-[0.6rem] tracking-[0.25em] text-white/50 drop-shadow-md">NERO</span>
           </div>
         </div>
 
-        <div className="mt-3 flex flex-col gap-1.5">
-          <div className="flex items-center gap-1.5">
-            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              {p?.discord_user.display_name ?? "nero"}
-            </h1>
-            <VerifiedBadge />
-          </div>
-          <p className="font-mono text-[0.7rem] text-white/45">
-            @{p?.discord_user.username ?? "nerologs"}
-            <MonoDot />
-            <span className="text-white/55">{status}</span>
-            {client && (
-              <>
-                <MonoDot />
-                <span className="text-white/35">{client}</span>
-              </>
-            )}
-            <MonoDot />
-            <span className="text-white/35">since {accountYear(id)}</span>
-          </p>
-        </div>
-
-        <div className="mt-3.5 flex flex-wrap gap-2">
-          {STATUS_CHIPS.map((s) => (
-            <Chip key={s.label} tone={s.tone}>
-              {s.label}
-            </Chip>
-          ))}
-        </div>
-
-        {custom?.state && (
-          <p className="mt-3.5 text-xs leading-relaxed text-white/55">
-            {custom.state}
-          </p>
-        )}
-
-        {sp && (
-          <div className="mt-4 flex items-center gap-3 border-t border-white/[0.06] pt-3.5">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={sp.album_art_url}
-              alt={sp.album}
-              className="size-12 shrink-0 rounded-md object-cover"
-            />
-            <div className="flex min-w-0 flex-1 flex-col gap-1">
-              <div className="flex items-center gap-1.5">
-                <span className="font-mono text-[0.55rem] uppercase tracking-wider text-emerald-300/75">
-                  spotify
-                </span>
+        <div className="px-5 pb-5 sm:px-6 sm:pb-6">
+          {/* avatar */}
+          <div className="relative -mt-16 sm:-mt-20 flex items-end gap-4 z-10">
+            <div className="relative shrink-0 group/avatar">
+              {/* spinning ring on hover */}
+              <div className="absolute -inset-[3px] rounded-full opacity-0 group-hover/avatar:opacity-100 transition-opacity duration-300 pointer-events-none">
+                <div className="absolute inset-0 rounded-full bg-[conic-gradient(from_0deg,transparent_0_300deg,rgba(255,255,255,0.6)_360deg)] animate-spin" style={{ animationDuration: '2.5s' }} />
               </div>
-              <span className="truncate text-xs text-white/85">{sp.song}</span>
-              <span className="truncate text-[0.65rem] text-white/45">{sp.artist}</span>
-              <div className="mt-0.5 flex items-center gap-2">
-                <span className="font-mono text-[0.6rem] tabular-nums text-white/35">
-                  {fmt(spElapsed)}
-                </span>
-                <div className="relative h-[2px] flex-1 overflow-hidden rounded-full bg-white/[0.08]">
-                  <div
-                    className="absolute inset-y-0 left-0 bg-white/55 transition-[width] duration-1000 ease-linear"
-                    style={{ width: `${spPct}%` }}
-                  />
-                </div>
-                <span className="font-mono text-[0.6rem] tabular-nums text-white/35">
-                  {fmt(spDuration)}
-                </span>
-              </div>
+              
+              {/* ping ring */}
+              <span
+                className={`absolute inset-0 -m-1 rounded-full ${STATUS_RING[status]} animate-ping opacity-25`}
+                aria-hidden
+              />
+              
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={p ? avatarUrl(p.discord_user) : "https://cdn.discordapp.com/embed/avatars/0.png"}
+                alt="discord avatar"
+                className="relative size-24 rounded-full border-[5px] border-[#0e0e0e] object-cover sm:size-28 bg-[#1a1a1a]"
+              />
+              
+              {/* status dot */}
+              <span
+                className={`absolute bottom-1 right-1 size-4 rounded-full border-[3px] border-[#0e0e0e] ${STATUS_COLOR[status]} shadow-[0_0_8px_rgba(0,0,0,0.6)]`}
+              />
             </div>
           </div>
-        )}
 
-        {!sp && game && (
-          <div className="mt-4 flex items-center gap-3 border-t border-white/[0.06] pt-3.5">
-            {img ? (
-              /* eslint-disable-next-line @next/next/no-img-element */
-              <img src={img} alt="" className="size-9 rounded-md object-cover" />
-            ) : (
-              <span className="size-9 rounded-md bg-white/[0.06]" />
-            )}
-            <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <span className="font-mono text-[0.55rem] uppercase tracking-wider text-white/35">
-                playing
-              </span>
-              <span className="truncate text-xs text-white/80">{game.name}</span>
-              {(game.details || game.state) && (
-                <span className="truncate font-mono text-[0.6rem] text-white/40">
-                  {[game.details, game.state].filter(Boolean).join(" · ")}
-                </span>
+          <div className="mt-4 flex flex-col gap-1">
+            <div className="flex items-center gap-2">
+              <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+                {p?.discord_user.display_name ?? "nero"}
+              </h1>
+              <VerifiedBadge />
+            </div>
+            <p className="font-mono text-[0.7rem] text-white/45 flex items-center flex-wrap gap-y-1">
+              <span>@{p?.discord_user.username ?? "nerologs"}</span>
+              <MonoDot />
+              <span className="text-white/60 capitalize">{status}</span>
+              {client && (
+                <>
+                  <MonoDot />
+                  <span className="text-white/40">{client}</span>
+                </>
               )}
-            </div>
+              <MonoDot />
+              <span className="text-white/40">since {accountYear(id)}</span>
+            </p>
           </div>
-        )}
+
+          {/* bio dipindah ke dalam kartu */}
+          <p className="mt-4 text-[15px] leading-relaxed text-white/65 border-l-2 border-white/[0.1] pl-3.5 py-0.5">
+            {NERO.bio}
+          </p>
+
+          <div className="mt-4 flex flex-wrap gap-2">
+            {STATUS_CHIPS.map((s) => (
+              <Chip key={s.label} tone={s.tone}>
+                {s.label}
+              </Chip>
+            ))}
+          </div>
+
+          {custom?.state && (
+            <div className="mt-4 flex items-start gap-2.5 rounded-lg border border-white/[0.04] bg-white/[0.015] p-3">
+              <svg viewBox="0 0 16 16" className="size-4 mt-0.5 shrink-0 text-white/30" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M14 8a6 6 0 11-12 0 6 6 0 0112 0z" />
+                <path d="M5.5 6.5h5M5.5 9.5h3" />
+              </svg>
+              <p className="text-xs leading-relaxed text-white/65">
+                {custom.state}
+              </p>
+            </div>
+          )}
+
+          {sp && (
+            <div className="mt-3 flex items-center gap-3 rounded-lg border border-white/[0.04] bg-white/[0.015] p-3">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={sp.album_art_url}
+                alt={sp.album}
+                className="size-12 shrink-0 rounded-md object-cover shadow-[0_4px_12px_rgba(0,0,0,0.3)]"
+              />
+              <div className="flex min-w-0 flex-1 flex-col gap-1">
+                <div className="flex items-center gap-1.5">
+                  <span className="font-mono text-[0.55rem] uppercase tracking-wider text-emerald-400/80">
+                    spotify
+                  </span>
+                </div>
+                <span className="truncate text-xs font-medium text-white/90">{sp.song}</span>
+                <span className="truncate text-[0.65rem] text-white/45">{sp.artist}</span>
+                <div className="mt-0.5 flex items-center gap-2">
+                  <span className="font-mono text-[0.6rem] tabular-nums text-white/35">
+                    {fmt(spElapsed)}
+                  </span>
+                  <div className="relative h-[3px] flex-1 overflow-hidden rounded-full bg-white/[0.08]">
+                    <div
+                      className="absolute inset-y-0 left-0 bg-white/60 transition-[width] duration-1000 ease-linear"
+                      style={{ width: `${spPct}%` }}
+                    />
+                  </div>
+                  <span className="font-mono text-[0.6rem] tabular-nums text-white/35">
+                    {fmt(spDuration)}
+                  </span>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {!sp && game && (
+            <div className="mt-3 flex items-center gap-3 rounded-lg border border-white/[0.04] bg-white/[0.015] p-3">
+              {img ? (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img src={img} alt="" className="size-10 rounded-md object-cover shadow-[0_4px_12px_rgba(0,0,0,0.3)]" />
+              ) : (
+                <span className="size-10 rounded-md bg-white/[0.06]" />
+              )}
+              <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <span className="font-mono text-[0.55rem] uppercase tracking-wider text-white/35">
+                  playing
+                </span>
+                <span className="truncate text-xs font-medium text-white/85">{game.name}</span>
+                {(game.details || game.state) && (
+                  <span className="truncate font-mono text-[0.6rem] text-white/40">
+                    {[game.details, game.state].filter(Boolean).join(" · ")}
+                  </span>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

@@ -3,7 +3,6 @@ import { ConnectionGrid } from "@/components/ConnectionGrid";
 import { ProfileCard } from "@/components/ProfileCard";
 import { FandomCard } from "@/components/FandomCard";
 import { Reveal } from "@/components/Reveal";
-import { NERO } from "@/lib/config";
 
 export default function Home() {
   return (
@@ -13,12 +12,6 @@ export default function Home() {
     >
       <Reveal>
         <ProfileCard />
-      </Reveal>
-
-      <Reveal delay={80}>
-        <p className="max-w-[52ch] text-sm leading-relaxed text-white/65">
-          {NERO.bio}
-        </p>
       </Reveal>
 
       <Reveal delay={140}>
